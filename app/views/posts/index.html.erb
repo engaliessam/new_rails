@@ -1,0 +1,14 @@
+<h1>Posts</h1>
+
+<% @posts.each do |post| %>
+  <div>
+    <p><strong>Title:</strong> <%= post.title %></p>
+    <p><strong>Content:</strong> <%= post.content %></p>
+    <%= link_to "Show", post %>
+    <%= link_to "Edit", edit_post_path(post) %>
+    <%= link_to "Delete", post, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+  </div>
+  <hr>
+<% end %>
+
+<%= link_to "New Post", new_post_path %>
